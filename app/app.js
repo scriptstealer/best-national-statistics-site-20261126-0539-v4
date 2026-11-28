@@ -85,8 +85,11 @@ function rankBadge(ind) {
   const r = rankInfo(ind);
   const dir = metaOf(ind).direction;
   const cls = r.rank === 1 ? 'rank-first' : r.rank <= 3 ? 'rank-top3' : r.rank === r.of ? 'rank-last' : 'rank-mid';
-  const verb = dir === 'neutral' ? (r.rank === 1 ? 'largest' : 'ranked') : r.rank === 1 ? 'leads' : 'ranked';
-  return `<span class="rank-badge ${cls}">${ordinal(r.rank)} of ${r.of}</span><span class="rank-verb">${r.rank === 1 ? (dir === 'neutral' ? 'Largest of the six' : 'Leads the six') : verb + ' ' + ordinal(r.rank) + ' of ' + r.of}</span>`;
+  const verb = r.rank === 1
+    ? (dir === 'neutral' ? 'Largest of the six' : 'Leads the six')
+    : r.rank <= 3 ? 'In the top three'
+    : r.rank === r.of ? 'Last of the six' : 'Outside the top three';
+  return `<span class="rank-badge ${cls}">${ordinal(r.rank)} of ${r.of}</span><span class="rank-verb">${verb}</span>`;
 }
 function gapLine(ind) {
   const r = rankInfo(ind);
@@ -194,8 +197,10 @@ function drawTrendLine(canvas, ind) {
     ctx.fillStyle = '#fff'; ctx.strokeStyle = RED; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.arc(x(i), y(v), 4.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
   });
-  ctx.fillStyle = INK; ctx.font = 'bold 13px sans-serif'; ctx.textAlign = 'center';
-  ctx.fillText(fmt(ind, vals[vals.length - 1]) + ' ' + ind.unit, x(vals.length - 1), y(vals[vals.length - 1]) - 12);
+  ctx.fillStyle = INK; ctx.font = 'bold 13px sans-serif';
+  // Right-align the final label so it never clips off the canvas edge.
+  ctx.textAlign = 'right';
+  ctx.fillText(fmt(ind, vals[vals.length - 1]) + ' ' + ind.unit, w - padR, y(vals[vals.length - 1]) - 12);
 }
 
 // ---------- views ----------

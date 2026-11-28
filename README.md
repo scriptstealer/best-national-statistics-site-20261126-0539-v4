@@ -28,7 +28,7 @@ one is a benchmark — where does Indonesia actually stand?
   ("Vietnam leads 7–4 across the 11 indicators").
 - **The data table** — every indicator against every country, sortable and
   searchable, with Indonesia's rank and the peer source on each row, plus
-  Indonesia's other twelve indicators as 2020 against 2024.
+  Indonesia's other eleven indicators as 2020 against 2024.
 
 Figures come from BPS — Statistics Indonesia, the World Bank (World
 Development Indicators), the UN and national statistical offices; each
